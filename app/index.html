@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2b3e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="description" content="Dig into alien planets, sell your ore, upgrade your pod and wake what sleeps at the core.">
+<title>Deepfox</title>
+<meta property="og:title" content="Deepfox">
+<meta property="og:description" content="Dig into alien planets, sell your ore, upgrade your pod and wake what sleeps at the core.">
+<meta property="og:image" content="https://novafox.fr/assets/media/deepfox-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<canvas id="cv" tabindex="-1"></canvas>
+<div id="joy"><i></i></div>
+<div id="hud"></div>
+<div id="tut" role="status"></div>
+<div id="ring"></div>
+<div id="receipt" role="status"></div>
+<div id="panel"></div>
+<div id="dlg"></div>
+<div id="toasts" role="status"></div>
+<div id="title"><div class="tc"><canvas id="mascot" width="320" height="320"></canvas><h1>Deep<b>fox</b></h1><p class="sub"></p><button class="btn pri big" id="start"></button></div><div class="tn"><img src="assets/nova-icon.svg" alt=""><span id="nova"></span></div></div>
+<script src="src/data.js"></script>
+<script src="src/content.js"></script>
+<script src="src/i18n.js"></script>
+<script src="src/world.js"></script>
+<script src="src/meta.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/systems.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
