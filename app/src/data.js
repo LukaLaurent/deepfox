@@ -1,6 +1,6 @@
 var SB = globalThis.SB || (globalThis.SB = {});
 
-SB.VERSION = '1.2.0';
+SB.VERSION = '1.3.0';
 SB.WIDTH = 44;
 SB.MAXL = 16;
 SB.T = { AIR: 0, DIRT: 1, ROCK: 2, BOULDER: 3, GAS: 4, LAVA: 5, FROST: 6, RIFT: 7, CHEST: 8, LOG: 9, BEACON: 10, BED: 11, SHARD: 12, ORE: 20 };

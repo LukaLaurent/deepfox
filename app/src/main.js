@@ -1,13 +1,13 @@
 var SB = globalThis.SB || (globalThis.SB = {});
 
 (function () {
-  const M = SB.Meta, U = SB.UI, A = SB.Audio, t = SB.t, tx = SB.tx, $ = q => document.querySelector(q), KEY = 'deepfox.save';
+  const M = SB.Meta, U = SB.UI, A = SB.Audio, t = SB.t, tx = SB.tx, $ = q => document.querySelector(q);
   const App = SB.App = { started: false, wiped: false };
   const log = (level, msg) => { try { if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') fetch('/api/log', { method: 'POST', body: JSON.stringify({ level, msg }) }).catch(() => { }); } catch (e) { } };
   addEventListener('error', e => log('error', e.message + ' ' + e.filename + ':' + e.lineno));
   addEventListener('unhandledrejection', e => log('error', String(e.reason)));
   let s, fresh = false;
-  try { const raw = localStorage.getItem(KEY) || localStorage.getItem('starburrow.save'); if (raw) s = M.migrate(JSON.parse(raw)); } catch (e) { log('error', 'save ' + e.message); try { localStorage.setItem('deepfox.broken', localStorage.getItem(KEY) || localStorage.getItem('starburrow.save')); } catch (x) { } }
+  try { const raw = NF.get(); if (raw) s = M.migrate(JSON.parse(raw)); } catch (e) { log('error', 'save ' + e.message); try { localStorage.setItem('deepfox.broken', NF.get()); } catch (x) { } }
   if (!s) { s = M.fresh(); fresh = true; s.opt.lang = (navigator.language || 'en').startsWith('fr') ? 'fr' : 'en'; }
   SB.lang = s.opt.lang; M.fill(s);
   const g = App.game = new SB.Game(s), view = App.view = new SB.View($('#cv'));
@@ -21,12 +21,9 @@ var SB = globalThis.SB || (globalThis.SB = {});
   dark.addEventListener('change', () => App.options());
   App.save = function () {
     if (App.wiped) return;
-    try { g.snapshot(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { if (!App.warned) { App.warned = true; log('error', 'save ' + e.message); } }
+    try { g.snapshot(); NF.set(JSON.stringify(s)); } catch (e) { if (!App.warned) { App.warned = true; log('error', 'save ' + e.message); } }
   };
-  App.load = function (v) {
-    try { const o = JSON.parse(v); if (!o || !o.worlds || !o.up || !o.st) throw 0; App.wiped = true; localStorage.setItem(KEY, JSON.stringify(M.migrate(o))); location.reload(); } catch (e) { App.wiped = false; U.toast('close', t('badsave')); }
-  };
-  App.reset = function () { App.wiped = true; localStorage.removeItem(KEY); localStorage.removeItem('starburrow.save'); location.reload(); };
+  App.reset = function () { App.wiped = true; NF.reset(); };
   App.travel = function (p, clean) {
     if (!clean) g.snapshot();
     const first = !s.seen.includes(p);
