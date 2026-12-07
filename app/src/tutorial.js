@@ -4,7 +4,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
   Object.assign(SB.STR, {
     t_drive: ['Drive', 'Roule'], t_drive_k: ['Press left or right to drive off the pad.', 'Appuie à gauche ou à droite pour quitter la plateforme.'], t_drive_t: ['Drag your finger left or right to drive off the pad.', 'Glisse le doigt à gauche ou à droite pour quitter la plateforme.'],
     t_down: ['Drill down', 'Creuse vers le bas'], t_down_k: ['Off the pad, hold down.', 'Hors de la plateforme, maintiens bas.'], t_down_t: ['Off the pad, drag down and hold.', 'Hors de la plateforme, glisse vers le bas et maintiens.'],
-    t_side: ['Drill sideways', 'Creuse sur le côté'], t_side_k: ['On the ground, hold left or right against the dirt.', 'Au sol, maintiens gauche ou droite contre la terre.'], t_side_t: ['On the ground, drag toward the dirt and hold.', 'Au sol, glisse vers la terre et maintiens.'],
+    t_side: ['Drill sideways', 'Creuse sur le côté'], t_side_k: ['Hold left or right against the dirt. It works in flight too.', 'Maintiens gauche ou droite contre la terre. Ça marche aussi en vol.'], t_side_t: ['Drag toward the dirt and hold. It works in flight too.', 'Glisse vers la terre et maintiens. Ça marche aussi en vol.'],
     t_jet: ['Jetpack', 'Jetpack'], t_jet_k: ['Hold up to fly. It is slow until you upgrade it.', "Maintiens haut pour voler. C'est lent tant qu'il n'est pas amélioré."], t_jet_t: ['Drag up to fly. It is slow until you upgrade it.', "Glisse vers le haut pour voler. C'est lent tant qu'il n'est pas amélioré."],
     t_ore: ['Collect 3 ores', 'Ramasse 3 minerais'], t_ore_k: ['Drill through the coloured stones.', 'Fore les pierres colorées.'],
     t_home: ['Go home', 'Rentre'], t_home_k: ['Fly back up and land on the pad. Ore is sold and fuel refilled.', 'Remonte et pose-toi sur la plateforme. Le minerai est vendu, le plein est fait.'],
@@ -108,7 +108,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
   const T = SB.T;
   const PAGES = [
     ['g_move', [
-      [0, 'i:drill', ['Drill', 'Forer'], ['Hold down or sideways on the ground. Hold up under a ceiling to drill upward, slower.', 'Maintiens bas ou un côté au sol. Maintiens haut sous un plafond pour forer vers le haut, plus lentement.']],
+      [0, 'i:drill', ['Drill', 'Forer'], ['Hold down on the ground, or sideways against a wall, even in flight. Hold up under a ceiling to drill upward, slower.', 'Maintiens bas au sol, ou un côté contre une paroi, même en vol. Maintiens haut sous un plafond pour forer vers le haut, plus lentement.']],
       [0, 'i:jet', ['Jetpack', 'Jetpack'], ['Hold up to fly. Slow at first, faster with upgrades.', "Maintiens haut pour voler. Lent au début, plus rapide une fois amélioré."]],
       [0, 'i:scanner', ['Darkness', 'Obscurité'], ['Your light shrinks as you go down. Upgrade the scanner to see again.', "Ta lumière rétrécit en descendant. Améliore le scanner pour y voir."]],
       [0, 'i:planets', ['Beacons', 'Balises'], ['Touch one to light it. It takes you home, and you can start from it.', "Touche-en une pour l'allumer. Elle te ramène, et tu peux en repartir."]]

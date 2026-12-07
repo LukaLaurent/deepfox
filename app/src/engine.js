@@ -79,7 +79,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
       const d = this.digTime(x, y) * (face === 'up' ? 1.5 : 1);
       if (d > 3) { if (!p.clank || this.time - p.clank > 1.5) { p.clank = this.time; this.ev('hard', { x, y }); } return; }
       p.dig = { x, y, t: 0, T: d, sx: p.x, sy: p.y, ex: x + 0.5, ey: y + 1 - HH, v };
-      p.vx = p.vy = 0;
+      p.vx = p.vy = 0; this.hover = !p.ground;
       this.ev('digstart', { x, y, v, T: d });
     }
     take(v, x, y) {
@@ -244,8 +244,9 @@ var SB = globalThis.SB || (globalThis.SB = {});
       if (p.dig) {
         use += 0.75;
         const d = p.dig; d.t += dt;
-        const k = Math.min(1, d.t / d.T);
-        p.x = d.sx + (d.ex - d.sx) * k; p.y = d.sy + (d.ey - d.sy) * k;
+        const k = Math.min(1, d.t / d.T), ky = p.face === 'side' ? Math.min(1, k * 3) : k;
+        if (iy < 0 && p.face === 'side' && this.hover) { use += 0.55; p.flame = 1; }
+        p.x = d.sx + (d.ex - d.sx) * k; p.y = d.sy + (d.ey - d.sy) * ky;
         if (k >= 1) this.endDig();
       } else {
         p.ground = this.hits(p.x, p.y + 0.03);
@@ -256,10 +257,11 @@ var SB = globalThis.SB || (globalThis.SB = {});
           ix = 0;
         } else if (iy < -0.5 && -iy > Math.abs(ix) && !this.boss && p.y > 1 && this.hits(p.x, p.y - 0.08) && this.map.solid(Math.floor(p.x), Math.floor(p.y - HH - 0.08))) {
           this.startDig(Math.floor(p.x), Math.floor(p.y - HH - 0.08), 'up');
-        } else if (p.ground && ix && Math.abs(ix) > Math.abs(iy)) {
+        } else if (Math.abs(ix) > (p.ground ? 0 : 0.5) && (Math.abs(ix) > Math.abs(iy) || (!p.ground && iy < 0 && Math.abs(ix) >= -iy * 0.9)) && (p.ground || !this.boss)) {
           const tx = Math.floor(p.x) + p.dir, ty = Math.floor(p.y);
-          if (this.map.solid(tx, ty) && Math.abs(tx + 0.5 - p.x) < 0.5 + HW + 0.06) this.startDig(tx, ty, 'side');
-        }
+          if (this.map.solid(tx, ty) && Math.abs(tx + 0.5 - p.x) < 0.5 + HW + 0.06) { p.push = (p.push || 0) + dt; if (p.ground || p.push > 0.15) this.startDig(tx, ty, 'side'); }
+          else p.push = 0;
+        } else p.push = 0;
         if (!p.dig) {
           const jet = iy < 0;
           if (jet) { p.flame = 1; this.tel.jet += dt; }
