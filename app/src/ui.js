@@ -24,7 +24,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
     $('#hud').innerHTML = `
       <div class="hl"><div class="bar fuel" role="img" aria-label="${t('fuel')}">${ic('fuel')}<div class="tr"><i></i><b></b></div></div><div class="bar hull" role="img" aria-label="${t('hull')}">${ic('hull')}<div class="tr"><i></i><b></b></div></div><div class="bar cargo" role="img" aria-label="${t('cargo')}">${ic('cargo')}<div class="tr"><i></i><b></b></div></div></div>
       <div class="hc"><div class="depth"></div><div class="pname"></div></div>
-      <div class="hr"><div class="pill mon">${ic('coin')}<b></b></div><div class="pill dst">${ic('dust')}<b></b></div>${G.s.open > 1 || G.s.keys ? `<div class="pill kys">${ic('key')}<b></b></div>` : ''}<button class="ib" data-a="menu" aria-label="${t('menu')}">${ic('menu')}</button></div>
+      <div class="hr"><div class="pill mon">${ic('coin')}<b></b></div><div class="pill dst">${ic('dust')}<b></b></div>${G.s.open > 1 || G.s.keys ? `<div class="pill kys">${ic('key')}<b></b></div>` : ''}${SB.Fs ? SB.Fs.btn() : ''}<button class="ib" data-a="menu" aria-label="${t('menu')}">${ic('menu')}</button></div>
       <div class="bossbar"><span></span><div class="tr"><i></i></div></div>
       <div id="hint" role="status"></div>
       <div class="gauge"><div class="gl"></div><div class="gm"></div></div>
@@ -118,7 +118,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
     const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : null;
     const dot = k => k === 'contracts' ? s.contracts.some(c => c.have >= c.need) : k === 'perks' ? SB.PERKS.some(p => (s.perks[p.id] || 0) < p.max && M.perkCost(s, p) <= s.dust) : k === 'workshop' ? SB.UPS.some(u => s.up[u.id] < M.cap(s) && M.upPrice(s, s.up[u.id]) <= s.money) : false;
     const starts = G.docked && G.rec.lit.length ? `<div class="starts"><span>${t('startfrom')}</span><div class="chips">${[-1, ...G.rec.lit.slice().sort((a, b) => a - b)].map(i => `<button class="chip ${U.start === i ? 'on' : ''}" data-a="start" data-k="${i}" data-f="st${i}" aria-pressed="${U.start === i}">${i < 0 ? t('surface') : n(G.map.beacons[i].y) + ' m'}</button>`).join('')}</div></div>` : '<div class="starts"></div>';
-    $('#panel').innerHTML = `<div class="sheet"><header class="ph"><h1>${t(U.tab)}</h1><div class="pill">${ic('coin')}<b>${n(s.money)}</b></div><div class="pill">${ic('dust')}<b>${n(s.dust)}</b></div></header>
+    $('#panel').innerHTML = `<div class="sheet"><header class="ph"><h1>${t(U.tab)}</h1><div class="pill">${ic('coin')}<b>${n(s.money)}</b></div><div class="pill">${ic('dust')}<b>${n(s.dust)}</b></div>${SB.Fs ? SB.Fs.btn() : ''}</header>
       <nav class="tabs" role="tablist">${tabs.map(k => `<button role="tab" aria-selected="${k === U.tab}" class="tab ${k === U.tab ? 'on' : ''}" data-a="tab" data-k="${k}" data-f="tab${k}" aria-label="${t(k)}">${ic(k)}<span>${t(k)}</span>${dot(k) ? '<em></em>' : ''}</button>`).join('')}</nav>
       <div class="pb" tabindex="-1">${PAGES[U.tab](s)}</div><footer class="pf">${starts}<button class="btn pri big" data-a="dig" data-f="dig">${G.docked ? t('dig') : t('resume')}</button></footer></div>`;
     $('#panel .pb').scrollTop = keep;

@@ -174,7 +174,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
   document.addEventListener('visibilitychange', () => { if (document.hidden) { App.save(); clear(); A.loops(false, false); } });
   App.begin = function () {
     if (App.started) return;
-    A.unlock(); App.started = true; document.body.classList.add('live'); $('#title').classList.add('off'); U.hud();
+    A.unlock(); App.started = true; document.body.classList.add('live'); $('#title').classList.add('off'); U.hud(); if (SB.Fs) SB.Fs.sync();
     if (g.dead) deadDialog();
     cv.focus();
   };
@@ -184,6 +184,7 @@ var SB = globalThis.SB || (globalThis.SB = {});
   $('#start').focus({ preventScroll: true });
   const lc = $('#mascot').getContext('2d'); lc.translate(160, 160); lc.scale(250, 250); SB.Art.pod(lc, { dir: 1, face: 'down', t: 1.33, flame: 0 });
   document.body.classList.add('ready');
+  if (SB.Fs) { SB.Fs.sync(); SB.Fs.gate(); }
   log('info', 'start ' + SB.VERSION);
   requestAnimationFrame(frame);
 })();

@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const HOME = process.env.DEEPFOX_HOME || path.join(ROOT, '..');
 const LOGS = path.join(HOME, 'logs');
 const PORT = Number(process.env.DEEPFOX_PORT || process.argv[2] || 5270);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 
 fs.mkdirSync(LOGS, { recursive: true });
 function log(level, msg) {
